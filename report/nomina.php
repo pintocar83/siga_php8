@@ -12,6 +12,22 @@ include_once("../class/nomina.class.php");
 
 $db=SIGA::DBController();
 
+// Si existe un reporte personalizado para la institucion abrirlo en vez del default
+// Por Ejemplo: Base de datos "alcaldia_mejia" segun key en siga.config.php
+// Forma 1: report/nomina_alcaldia_mejia.php
+// Forma 2: report/alcaldia_mejia/nomina.php
+$database = SIGA::database();
+$report="nomina_$database.php";
+if(file_exists($report)){
+	header("Location: $report?".$_SERVER['QUERY_STRING']);
+}
+
+$report="$database/nomina.php";
+if(file_exists($report)){
+	header("Location: $report?".$_SERVER['QUERY_STRING']);
+}
+
+
 $organismo=$db->Execute("SELECT P.identificacion_tipo||P.identificacion_numero as identificacion
                           FROM modulo_base.organismo AS O, modulo_base.persona as P
                           WHERE O.id_persona=P.id");

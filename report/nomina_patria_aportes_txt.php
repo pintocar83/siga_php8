@@ -11,6 +11,21 @@ include_once("../class/nomina.class.php");
 
 $db=SIGA::DBController();
 
+// Si existe un reporte personalizado para la institucion abrirlo en vez del default
+// Por Ejemplo: Base de datos "alcaldia_mejia" segun key en siga.config.php
+// Forma 1: report/nomina_alcaldia_mejia.php
+// Forma 2: report/alcaldia_mejia/nomina.php
+$database = SIGA::database();
+$report="nomina_patria_aportes_txt_$database.php";
+if(file_exists($report)){
+	header("Location: $report?".$_SERVER['QUERY_STRING']);
+}
+
+$report="$database/nomina_patria_aportes_txt.php";
+if(file_exists($report)){
+	header("Location: $report?".$_SERVER['QUERY_STRING']);
+}
+
 
 $id_periodo=explode(",",SIGA::paramGet("id_periodo"));
 $id_nomina=explode(",",SIGA::paramGet("id_nomina"));
@@ -32,9 +47,9 @@ $DATA_AP=[];
 $TOTAL_D=0;
 $TOTAL_AP=0;
 
-//buscar todos los conceptos existentes en la n¨®mina
+//buscar todos los conceptos existentes en la nï¿½ï¿½mina
 for($i=0;$i<count($id_nomina);$i++):
-	//Buscar nombre de la n¨®mina
+	//Buscar nombre de la nï¿½ï¿½mina
 	$nomina[$i]=$db->Execute("SELECT codigo, nomina FROM modulo_nomina.nomina WHERE id=".$id_nomina[$i]);
 	$nomina[$i]=$nomina[$i][0];
 	$nomina[$i]["ficha"]=array();

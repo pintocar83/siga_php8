@@ -239,6 +239,7 @@ siga.define('nomina', {
           return false;
         },
         beforeshow: function(){
+          me.getCmp("pdf").show();
           me.getCmp("publicar").hide();
           me.getCmp("txt").hide();
           me.getCmp('formato_visualizar').hide();
@@ -247,6 +248,12 @@ siga.define('nomina', {
           switch(me.getCmp('btnVisualizar').internal.reporte) {
             case "nomina_recibo_pago":                      me.getCmp("publicar").show();   break;
             case "nomina_resumen_presupuestario_contable":  me.getCmp("txt").show();        break;
+            case "nomina_patria_aportes":
+              me.getCmp("txt").show();
+              me.getCmp("pdf").hide();            
+              me.getCmp("id_concepto_formato_visualizar").show();
+              me.getCmp("id_concepto_formato_visualizar").getStore().load({params: {tipo:"D,AP"}});
+            break;
             case "nomina_listado_banco_xls_formato_c":
               me.getCmp("txt").show();
               me.getCmp('formato_visualizar').show();
@@ -256,6 +263,7 @@ siga.define('nomina', {
               else{
                 me.getCmp('id_concepto_formato_visualizar').show();
               }
+              me.getCmp("id_concepto_formato_visualizar").getStore().load({params: {tipo:"A"}});
             break;
           }
 
@@ -266,6 +274,7 @@ siga.define('nomina', {
       itemsToolbar:[
         {
           xtype: 'button',
+          id: me._("pdf"),
           height: 45,
           width: 55,
           text: 'PDF',
@@ -366,7 +375,7 @@ siga.define('nomina', {
           tooltip: 'Texto Plano',
           listeners: {
               click: function(){
-                if(me.getCmp('btnVisualizar').internal.reporte!="nomina_resumen_presupuestario_contable") return;
+                if(!(me.getCmp('btnVisualizar').internal.reporte=="nomina_resumen_presupuestario_contable" || me.getCmp('btnVisualizar').internal.reporte=="nomina_patria_aportes")) return;
                 var tmp=me.getCmp('id_nomina_visualizar').getValue();
                 tmp=tmp["id_nomina_visualizar"];
 
@@ -378,7 +387,7 @@ siga.define('nomina', {
                 else
                   id_nomina=tmp;
 
-                window.open("report/"+me.getCmp('btnVisualizar').internal.reporte+"_txt.php?id_periodo="+me.getCmp('id_periodo_visualizar').getValue()+"&id_nomina="+id_nomina);
+                window.open("report/"+me.getCmp('btnVisualizar').internal.reporte+"_txt.php?id_periodo="+me.getCmp('id_periodo_visualizar').getValue()+"&id_nomina="+id_nomina+"&id_concepto="+me.getCmp('id_concepto_formato_visualizar').getValue());
               }
           }
         },
@@ -449,6 +458,24 @@ siga.define('nomina', {
                 success:function(request){
                   var result=Ext.JSON.decode(request.responseText);
                   var result=result["result"];
+                  me.getCmp('id_nomina_visualizar').add({
+                    boxLabel: "SELECCIONAR TODO",
+                    name: 'id_nomina_visualizar',
+                    inputValue: 'select-all',
+                    checked: false,
+                    listeners: {
+                      change: function(cb, checked) {
+                        var group = cb.up('checkboxgroup');
+                        group.suspendEvents();
+                        group.getBoxes().forEach(function(box) {
+                          if (box.itemId !== 'select-all') {
+                            box.setValue(checked);
+                          }
+                        });
+                        group.resumeEvents();
+                      }
+                    }
+                  });
                   for(var i=0;i<result.length;i++)
                     me.getCmp('id_nomina_visualizar').add({boxLabel: result[i]["codigo_nomina"], name: 'id_nomina_visualizar', inputValue: result[i]["id"], checked: false});
                 },
@@ -593,7 +620,7 @@ siga.define('nomina', {
                   labelAlign: 'top',
                   labelSeparator: '',
                   labelStyle: 'font-weight: bold;',
-                  editable: false,
+                  editable: true,
                   filterPickList: true,
                   multiSelect: true,
                   queryMode: "local",
@@ -2018,14 +2045,25 @@ siga.define('nomina', {
           reporte: ""
         },
         menu: [
+          {                                    
+            text: 'Nómina (PDF)',
+            listeners: {
+              click: function(){                
+                me.getCmp('btnVisualizar').internal.reporte="nomina";
+                me.internal.ventanaVisualizar.setInternal({itemSelection: 1});
+                me.internal.ventanaVisualizar.setTitle("Visualizar - Nómina (PDF)");
+                me.internal.ventanaVisualizar.show();
+              }
+            }
+          },
           {
-            text: 'Nómina',
+            text: 'Nómina (XLS)',
             listeners: {
               click: function(){
                 me.getCmp('btnVisualizar').internal.reporte="nomina_xls_v2";
                 me.getCmp('btnVisualizar').internal.proyeccion=false;
                 me.internal.ventanaVisualizar.setInternal({itemSelection: 1});
-                me.internal.ventanaVisualizar.setTitle("Visualizar - Nómina");
+                me.internal.ventanaVisualizar.setTitle("Visualizar - Nómina (XLS)");
                 me.internal.ventanaVisualizar.show();
               }
             }
@@ -2098,6 +2136,17 @@ siga.define('nomina', {
                 me.getCmp('btnVisualizar').internal.proyeccion=false;
                 me.internal.ventanaVisualizar.setInternal({itemSelection: 1});
                 me.internal.ventanaVisualizar.setTitle("Visualizar - TXT Banco (Formato C - patria)");
+                me.internal.ventanaVisualizar.show();
+              }
+            }
+          },
+          {                                    
+            text: 'TXT Patria (Retenciones/Aportes)',
+            listeners: {
+              click: function(){
+                me.getCmp('btnVisualizar').internal.reporte="nomina_patria_aportes";
+                me.internal.ventanaVisualizar.setInternal({itemSelection: 1});
+                me.internal.ventanaVisualizar.setTitle("Visualizar - TXT Patria (Retenciones/Aportes)");
                 me.internal.ventanaVisualizar.show();
               }
             }

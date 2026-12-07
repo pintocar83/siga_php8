@@ -210,6 +210,11 @@ for($N=0;$N<count($ids);$N++):
   
   
   
+  $t_nfactura=30;
+  $t_ncontrol=28; 
+  
+  
+  
   //espacio entre tablas
   $pdf->Cell($ANCHO,4,'','',1,'',0);
   $pdf->Cell($ANCHO,4,'','',1,'',0);
@@ -218,7 +223,7 @@ for($N=0;$N<count($ids);$N++):
   $pdf->SetLineWidth(0.3);
   $pdf->SetFillColor(220,220,220);
   $pdf->SetXY($MARGEN_LEFT,$MARGEN_TOP+25+10+12+4+4);
-  $pdf->Cell(8+17*2+18+11*4+20+18+20*2,9,'','LRTB',1,'',1);
+  $pdf->Cell(8+17+$t_nfactura+$t_ncontrol+11*4+20+11+20*2,9,'','LRTB',1,'',1);
   $pdf->SetXY($MARGEN_LEFT,$MARGEN_TOP+25+10+12+4+4);
   $pdf->SetFillColor(255,255,255);
   
@@ -231,8 +236,8 @@ for($N=0;$N<count($ids);$N++):
   //CABECERA TABLA P1
   $pdf->Cell(8,3,utf8_decode("OPER."),'R',0,'C',0);
   $pdf->Cell(17,3,utf8_decode("FECHA DE LA"),'LR',0,'C',0);
-  $pdf->Cell(17,3,utf8_decode("NÚMERO"),'LR',0,'C',0);
-  $pdf->Cell(18,3,utf8_decode("Nº CONTROL"),'LR',0,'C',0);
+  $pdf->Cell($t_nfactura,3,utf8_decode("NÚMERO"),'LR',0,'C',0);
+  $pdf->Cell($t_ncontrol,3,utf8_decode("Nº CONTROL"),'LR',0,'C',0);
   $pdf->Cell(11,3,utf8_decode("Nº NOTA"),'LR',0,'C',0);
   $pdf->Cell(11,3,utf8_decode("Nº NOTA"),'LR',0,'C',0);
   $pdf->Cell(11,3,utf8_decode("TIPO DE"),'LR',0,'C',0);
@@ -240,15 +245,15 @@ for($N=0;$N<count($ids);$N++):
   $pdf->Cell(20,3,utf8_decode("TOTAL"),'LR',0,'C',0);
   //$pdf->Cell(15,3,"COMPRA SIN",'LR',0,'C',0);
   $pdf->Cell(20,3,utf8_decode("BASE"),'LR',0,'C',0);
-  $pdf->Cell(18,3,utf8_decode("%"),'LR',0,'C',0);
+  $pdf->Cell(11,3,utf8_decode("%"),'LR',0,'C',0);
   //$pdf->Cell(20,3,"IMPUESTO",'LR',0,'C',0);
   $pdf->Cell(20,3,utf8_decode("ISLR"),'',1,'C',0);
   
   //CABECERA TABLA P2
   $pdf->Cell(8,3,utf8_decode("Nº"),'R',0,'C',0);
   $pdf->Cell(17,3,utf8_decode("FACTURA"),'LR',0,'C',0);
-  $pdf->Cell(17,3,utf8_decode("DE FACTURA"),'LR',0,'C',0);
-  $pdf->Cell(18,3,utf8_decode("DE FACTURA"),'LR',0,'C',0);
+  $pdf->Cell($t_nfactura,3,utf8_decode("DE FACTURA"),'LR',0,'C',0);
+  $pdf->Cell($t_ncontrol,3,utf8_decode("DE FACTURA"),'LR',0,'C',0);
   $pdf->Cell(11,3,utf8_decode("DE DEBITO"),'LR',0,'C',0);
   $pdf->Cell(11,3,utf8_decode("DE CREDITO"),'LR',0,'C',0);
   $pdf->Cell(11,3,utf8_decode("TRANSAC."),'LR',0,'C',0);
@@ -256,15 +261,15 @@ for($N=0;$N<count($ids);$N++):
   $pdf->Cell(20,3,utf8_decode("FACTURA"),'LR',0,'C',0);
   //$pdf->Cell(15,3,"DERECHO A",'LR',0,'C',0);
   $pdf->Cell(20,3,utf8_decode("IMPONIBLE"),'LR',0,'C',0);
-  $pdf->Cell(18,3,utf8_decode("RETENIDO"),'LR',0,'C',0);
+  $pdf->Cell(11,3,utf8_decode("RETENIDO"),'LR',0,'C',0);
   //$pdf->Cell(20,3,"IVA",'LR',0,'C',0);
   $pdf->Cell(20,3,utf8_decode("RETENIDO"),'',1,'C',0);
   
   //CABECERA TABLA P3
   $pdf->Cell(8,3,"",'R',0,'C',0);
   $pdf->Cell(17,3,"",'LR',0,'C',0);
-  $pdf->Cell(17,3,"",'LR',0,'C',0);
-  $pdf->Cell(18,3,"",'LR',0,'C',0);
+  $pdf->Cell($t_nfactura,3,"",'LR',0,'C',0);
+  $pdf->Cell($t_ncontrol,3,"",'LR',0,'C',0);
   $pdf->Cell(11,3,"",'LR',0,'C',0);
   $pdf->Cell(11,3,"",'LR',0,'C',0);
   $pdf->Cell(11,3,"",'LR',0,'C',0);
@@ -272,7 +277,7 @@ for($N=0;$N<count($ids);$N++):
   $pdf->Cell(20,3,"",'LR',0,'C',0);
   //$pdf->Cell(15,3,"CREDITO IVA",'LR',0,'C',0);
   $pdf->Cell(20,3,"",'LR',0,'C',0);
-  $pdf->Cell(18,3,"",'LR',0,'C',0);
+  $pdf->Cell(11,3,"",'LR',0,'C',0);
   //$pdf->Cell(20,3,"",'LR',0,'C',0);
   $pdf->Cell(20,3,"",'',1,'C',0);
   
@@ -280,8 +285,8 @@ for($N=0;$N<count($ids);$N++):
   
   $pdf->Cell(8,1,"",'R',0,'C',0);
   $pdf->Cell(17,1,"",'LR',0,'C',0);
-  $pdf->Cell(17,1,"",'LR',0,'C',0);
-  $pdf->Cell(18,1,"",'LR',0,'C',0);
+  $pdf->Cell($t_nfactura,1,"",'LR',0,'C',0);
+  $pdf->Cell($t_ncontrol,1,"",'LR',0,'C',0);
   $pdf->Cell(11,1,"",'LR',0,'C',0);
   $pdf->Cell(11,1,"",'LR',0,'C',0);
   $pdf->Cell(11,1,"",'LR',0,'C',0);
@@ -289,7 +294,7 @@ for($N=0;$N<count($ids);$N++):
   $pdf->Cell(20,1,"",'LR',0,'C',0);
   //$pdf->Cell(15,1,"",'LR',0,'C',0);
   $pdf->Cell(20,1,"",'LR',0,'C',0);
-  $pdf->Cell(18,1,"",'LR',0,'C',0);
+  $pdf->Cell(11,1,"",'LR',0,'C',0);
   //$pdf->Cell(20,1,"",'LR',0,'C',0);
   $pdf->Cell(20,1,"",'',1,'C',0);
   
@@ -302,7 +307,7 @@ for($N=0;$N<count($ids);$N++):
   // $pdf->SetFillColor(255,255,255);
   
   $pdf->SetXY($MARGEN_LEFT,$MARGEN_TOP+25+10+12+4+4+9);
-  $pdf->Cell(8+17*2+18+11*4+20+18+20*2,15*3,'','LRTB',1,'',0);
+  $pdf->Cell(8+17+$t_nfactura+$t_ncontrol+11*4+20+11+20*2,15*3,'','LRTB',1,'',0);
   $pdf->SetXY($MARGEN_LEFT,$MARGEN_TOP+25+10+12+4+4+9);
   $pdf->SetLineWidth(0.2);
   
@@ -316,8 +321,8 @@ for($N=0;$N<count($ids);$N++):
   for(;$k<count($DOC);$k++){
     $pdf->Cell(8,3,($k+1),'R',0,'C',0);
     $pdf->Cell(17,3,formatDate($DOC[$k]["fecha"]),'LR',0,'C',0);
-    $pdf->Cell(17,3,$DOC[$k]["numero_factura"],'LR',0,'C',0);
-    $pdf->Cell(18,3,$DOC[$k]["numero_control"],'LR',0,'C',0);
+    $pdf->Cell($t_nfactura,3,$DOC[$k]["numero_factura"],'LR',0,'C',0);
+    $pdf->Cell($t_ncontrol,3,$DOC[$k]["numero_control"],'LR',0,'C',0);
     $pdf->Cell(11,3,"",'LR',0,'C',0);
     $pdf->Cell(11,3,"",'LR',0,'C',0);
     $pdf->Cell(11,3,"01",'LR',0,'C',0);
@@ -325,10 +330,7 @@ for($N=0;$N<count($ids);$N++):
     $pdf->Cell(20,3,number_format($DOC[$k]["total"],2,",","."),'LR',0,'R',0);
     //$pdf->Cell(15,3,"",'LR',0,'C',0);
     $pdf->Cell(20,3,number_format($DOC[$k]["monto_base_islr"],2,",","."),'LR',0,'R',0);
-    if($DOC[$k]["id_retencion_islr"])
-      $pdf->Cell(18,3,$DOC[$k]["formula_presentacion"],'LR',0,'C',0);
-    else
-      $pdf->Cell(18,3,number_format($DOC[$k]["porcentaje_islr"],2,",","."),'LR',0,'C',0);
+    $pdf->Cell(11,3,number_format($DOC[$k]["porcentaje_islr"],2,",","."),'LR',0,'C',0);
     //$pdf->Cell(20,3,'','LR',0,'R',0);
     $pdf->Cell(20,3,number_format($DOC[$k]["monto_retencion_islr"],2,",","."),'',1,'R',0);
     $SUMA_TOTAL+=$DOC[$k]["total"];
@@ -341,8 +343,8 @@ for($N=0;$N<count($ids);$N++):
   for($i=$k;$i<15;$i++){
     $pdf->Cell(8,3,"",'R',0,'C',0);
     $pdf->Cell(17,3,"",'LR',0,'C',0);
-    $pdf->Cell(17,3,"",'LR',0,'C',0);
-    $pdf->Cell(18,3,"",'LR',0,'C',0);
+    $pdf->Cell($t_nfactura,3,"",'LR',0,'C',0);
+    $pdf->Cell($t_ncontrol,3,"",'LR',0,'C',0);
     $pdf->Cell(11,3,"",'LR',0,'C',0);
     $pdf->Cell(11,3,"",'LR',0,'C',0);
     $pdf->Cell(11,3,"",'LR',0,'C',0);
@@ -350,7 +352,7 @@ for($N=0;$N<count($ids);$N++):
     $pdf->Cell(20,3,"",'LR',0,'C',0);
     //$pdf->Cell(15,3,"",'LR',0,'C',0);
     $pdf->Cell(20,3,"",'LR',0,'C',0);
-    $pdf->Cell(18,3,"",'LR',0,'C',0);
+    $pdf->Cell(11,3,"",'LR',0,'C',0);
     //$pdf->Cell(20,3,"",'LR',0,'C',0);
     $pdf->Cell(20,3,"",'',1,'C',0);
     }
@@ -360,15 +362,15 @@ for($N=0;$N<count($ids);$N++):
   $pdf->SetLineWidth(0.3);
   $pdf->SetFillColor(220,220,220);
   $pdf->SetXY($MARGEN_LEFT,$MARGEN_TOP+25+10+12+4+4+9+15*3);
-  $pdf->Cell(8+17*2+18+11*4+20+18+20*2,4,'','LRTB',1,'',1);
+  $pdf->Cell(8+17+$t_nfactura+$t_ncontrol+11*4+20+11+20*2,4,'','LRTB',1,'',1);
   $pdf->SetXY($MARGEN_LEFT,$MARGEN_TOP+25+10+12+4+4+9+15*3);
   $pdf->SetLineWidth(0.2);
   
   $pdf->SetFont('helvetica','B',7.5);
   $pdf->Cell(8,4,"",'R',0,'C',0);
   $pdf->Cell(17,4,"",'LR',0,'C',0);
-  $pdf->Cell(17,4,"",'LR',0,'C',0);
-  $pdf->Cell(18,4,"",'LR',0,'C',0);
+  $pdf->Cell($t_nfactura,4,"",'LR',0,'C',0);
+  $pdf->Cell($t_ncontrol,4,"",'LR',0,'C',0);
   $pdf->Cell(11,4,"",'LR',0,'C',0);
   $pdf->Cell(11,4,"",'LR',0,'C',0);
   $pdf->Cell(11,4,"",'LR',0,'C',0);
@@ -376,7 +378,7 @@ for($N=0;$N<count($ids);$N++):
   $pdf->Cell(20,4,utf8_decode(number_format($SUMA_TOTAL,2,",",".")),'LR',0,'R',0);
   //$pdf->Cell(15,4,"",'LR',0,'C',0);
   $pdf->Cell(20,4,utf8_decode(number_format($SUMA_BI,2,",",".")),'LR',0,'R',0);
-  $pdf->Cell(18,4,"",'LR',0,'C',0);
+  $pdf->Cell(11,4,"",'LR',0,'C',0);
   //$pdf->Cell(20,4,number_format($SUMA_IVA,2,",","."),'LR',0,'R',0);
   $pdf->Cell(20,4,utf8_decode(number_format($SUMA_IVA_RET,2,",",".")),'',1,'R',0);
   

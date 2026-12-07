@@ -24,6 +24,22 @@ include_once("../library/phpexcel/PHPExcel.php");
 //include_once("../class/nomina_v2.class.php");
 include_once("../class/nomina.class.php");
 
+// Si existe un reporte personalizado para la institucion abrirlo en vez del default
+// Por Ejemplo: Base de datos "alcaldia_mejia" segun key en siga.config.php
+// Forma 1: report/nomina_xls_v2_alcaldia_mejia.php
+// Forma 2: report/alcaldia_mejia/nomina_xls_v2.php
+$database = SIGA::database();
+$report="nomina_xls_v2_$database.php";
+if(file_exists($report)){
+	header("Location: $report?".$_SERVER['QUERY_STRING']);
+}
+
+$report="$database/nomina_xls_v2.php";
+if(file_exists($report)){
+	header("Location: $report?".$_SERVER['QUERY_STRING']);
+}
+
+
 
 $cacheMethod = PHPExcel_CachedObjectStorageFactory::cache_to_phpTemp;
 $cacheSettings = array('memoryCacheSize' => '1024MB');

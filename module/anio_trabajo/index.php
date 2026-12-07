@@ -33,6 +33,9 @@ class MODULO {
             VALUES('AC', 1, '$data-01-01', 'SALDOS AL 31/12/".($data-1)."', true, NULL, '".SIGA::user()."')";
       $db->Execute($sql);
 
+      //Arrastrar perfiles de usuarios al nuevo anio
+      
+
       //FIN PROCESO DE APERTURA
     }
 
