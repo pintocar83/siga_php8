@@ -258,6 +258,18 @@
   color: #f44336;
 }
 
+/* Fuerza el alto de la fila y la celda */
+.nomina_hoja_trabajo .fila-activa .x-grid-item,
+.nomina_hoja_trabajo .fila-activa .x-grid-row,
+.nomina_hoja_trabajo .fila-activa .x-grid-cell,
+.nomina_hoja_trabajo .fila-inactiva .x-grid-item,
+.nomina_hoja_trabajo .fila-inactiva .x-grid-row,
+.nomina_hoja_trabajo .fila-inactiva .x-grid-cell {
+    height: 21px !important;
+    min-height: 21px !important;
+    max-height: 21px !important;
+}
+
 .fila-inactiva .x-grid-cell{
   background-color: #f44336 !important;
   color: #FFFFFF;
